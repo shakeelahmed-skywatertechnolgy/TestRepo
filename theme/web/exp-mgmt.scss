@@ -1,0 +1,26 @@
+@import './custom-variables';
+
+.assigned-job {
+  background-color: #ffb900;
+  display: inline-block;
+}
+
+.acknowledged-job {
+  background-color: #eb780a;
+  display: inline-block;
+}
+
+.inprogress-job {
+  background-color: #2a932a;
+  display: inline-block;
+}
+
+.active-job {
+  background-color: #0f789b;
+  display: inline-block;
+}
+
+.reject-plan {
+  background-color: #cc0066;
+  display: inline-block;
+}

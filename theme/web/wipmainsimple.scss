@@ -1,0 +1,1331 @@
+$wms-header-height: 80px;
+$wms-empty-message-custom:'There is no data to display.';
+$wms-hover-color: #CDE6EB; 
+$wms-hover-border: 2px solid #0f789b;
+$wms-slideout-min-width: 328px;
+/**
+1. Content Header 
+    1.1 Filter section
+    1.2 Text Filter (Lot, Equipment, Carrier)
+2. Left Sidebar 
+    2.1 Dispatch List Label Region (Action Icon, Dispatch List Label, selected lot count)
+    2.2 Dispatch Lot List
+3. Working section 
+    3.1 Equipment List section
+    3.2 Collaspe Section
+        3.2.1 Process Section
+        3.2.2 Activity Collapse Section
+            3.2.2.1 Activities List
+            3.2.2.2 Collapse Icon section
+    3.3 Comments Area
+    3.4 Information Bar Area
+4. Command Bar Content
+    4.1 Slide Out Design
+    4.2 Alert Message Slide Out
+    4.3 Alert Message Content
+    4.4 Lot Details Slide Out
+    4.5 Online Traveler Slide Out
+    4.6 WIP Failures Slide Out
+    4.7 Equipment Info Slide Out
+    4.9 SPC Chart
+    4.10 Command Bar Overview
+**/
+
+.wms-main-layout {
+// 1. Content Header {
+.region-content-top {
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    
+    &>.mx-scrollcontainer-wrapper {
+        display: flex;
+    }
+}
+
+// 1.1 Filter section
+.wms-div-iconfilter {
+    background-color: $gray-lighter;
+    height: $wms-header-height;
+    padding-top: 20px;
+    border-bottom: 1px #dcdcdc solid;
+    min-width: 350px;
+
+    .simple-wipmain-buttonIn > input[type="text"] {
+        height: 2em;
+        font-size: 15px;
+        margin: 0px;
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+
+    .simple-wipmain-buttonIn {
+        position: relative;
+    }
+
+    .simple-wipmain-buttonIn > input[type="button"] {
+        position: absolute;
+        background: url('img\cmdDelete16-active.svg') no-repeat center center;
+        height: 2em;
+        width: 30px;
+        cursor: pointer;
+        color: transparent;
+        right: 0px;
+        z-index: 2;
+        border: none;
+        display: none;
+    }
+    .row div {
+            padding-left: 1px;
+            padding-right: 1px;
+            .wms-btn-filter
+            {
+                width: 100%;
+                .glyphicon {
+                    color: transparent;
+                    background-repeat: no-repeat;
+                    font-size: 20px;
+                    margin-right: 0.2rem;
+                    top: 3px;
+                }
+
+                .dropdown-toggle {
+                    display: block;
+                    border: none;
+                    box-shadow: none;
+                    padding: 7px 2px;
+                    width: 100%;
+                    font: normal normal 600 12px/16px Segoe UI;
+                    color: $font-color-default;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    background: transparent;
+                    &:hover {
+                        box-shadow: none;
+                    }
+                }
+
+                .caret {
+                    display: none;
+                    border: none;
+                }
+
+                .dropdown-menu {
+                    padding: 0px;
+                    min-width: 120px;
+
+                    .mx-layoutgrid-fluid {
+                        background: #FFFFFF 0% 0% no-repeat padding-box;
+                        box-shadow: 0px 3px 6px #0000004D;
+                        border: 1px solid #DCDCDC;
+                        border-radius: 3px;
+                        opacity: 1; 
+                    }
+                    div {
+                        padding: 0px;
+                    }
+                    .row {
+                        margin: 0px;                        
+                        button {
+                            border: none !important; 
+                            width: 100%;
+                            color: $font-color-default;
+                            text-align: left;
+                            box-shadow: none;
+                            padding: 8px 8px 8px 8px;
+                            font: normal normal normal 12px/16px Segoe UI;
+                        }
+                        button:focus {
+                            outline: none;                
+                        }
+
+                        button.selected {
+                            background-color: #DAECF0;               
+                        }
+                        img {
+                            margin: 0px 4px 4px 0;
+                            filter: none;
+                            width: 16px;
+                            height: 16px;
+                        }
+                    }
+                }
+            }
+
+            .mx-name-ddReadyFor {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_All$cmdNextRequired16.svg');
+                }
+            }
+
+            .MoveIn {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorMoveIn16.svg');
+                }
+            }
+
+            .TrackIn {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorInputIntended16.svg');
+                }
+            }
+
+            .TrackOut {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorOutputIntended16.svg');
+                }
+            }
+
+            .MoveOut {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorMoveOut16.svg');
+                }
+            }
+
+            .mx-name-ddAvailability {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_All$cmdCheckConsistency24.svg');
+                }
+            }
+
+            .Available {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_All$indicatorStatusReady16.svg');
+                }
+            }
+
+            .Non_Available {
+                .glyphicon {             
+                    background-image: url('img/EXSM_WIPMainSimple$Image_All$indicatorStatusStopped16.svg');
+                }
+            }
+
+            .mx-name-ddExpandCell {
+                border: none;
+                padding: 8px 2px 0 2px;
+                max-width: 110px;
+                font: normal normal 600 12px/16px Segoe UI;
+                color: $font-color-default;
+                background: transparent;
+                box-shadow: none;
+                img {
+                    height: 20px;
+                    margin-top: -2px;
+                    filter: none;
+                }
+            }
+
+            .mx-name-ddExpandCell:focus {
+                outline: none !important;                
+            }
+
+            .expandcell-collapse > img {
+                content: url('img/EXSM_WIPMainSimple$Image_All$cmdCollapseBelow16.svg');
+            }
+            
+        }
+    
+}
+
+
+//1.2 Text Filter
+.wms-div-textfilter{
+    background-color: $gray-lighter;
+    height: $wms-header-height;
+    max-width: 100%;
+    border-bottom: 1px #dcdcdc solid;
+    padding-top: 5px;
+
+    .row {
+            padding-right: 10px;            
+            .wms-col-textfilter{
+               padding-left: 8px;
+               padding-right: 8px;  
+            }
+            .wms-textboxfilter > input[type="text"]{
+                padding: 8px;
+                &:placeholder-shown {
+                    font-style: italic;
+                }
+
+            }
+            div.inner-btn {
+                position: absolute;
+                right: 1px;
+                top: 4px;
+               .mx-link{
+                   display: inline-block;
+                   padding: 0px;
+                   img {
+                        margin-bottom: 2px;
+                   }
+                }
+                .wms-clearbutton {
+                    display: inline;
+                    padding: 4px 8px 7px 8px;
+                }
+                .wms-searchbutton {
+                    display: inline;
+                    padding: 4px 8px 7px 8px;
+                }
+                .wms-clearbutton:hover, .wms-searchbutton:hover{
+                    background-color: $wms-hover-color;
+                }
+            }
+
+        .col {
+                .mx-layoutgrid {
+                    padding-right: 0px;
+
+                .wms-clearbuttonDiv {
+                    padding-left: 5px;
+                    .wms-clearbutton{
+                        right:80px;
+                    }
+                }
+            }
+        }
+
+        .wms-clearbutton-div {
+            padding: 0 5px 0 5px;
+            max-width: 20px;
+        } 
+         .wms-clearbuttonall{
+            padding: 0;
+            line-height: 25px;
+           margin-top: 4px;
+        }    
+          
+    }
+}
+
+// 2. Left Sidebar
+.wms-side-left {
+    min-width: 330px;
+    background-color: transparent !important;
+    border-right: none !important;
+    &> div:first-child {
+        overflow: hidden !important;
+    }
+    .mx-dataview-content {
+        overflow-x: hidden !important;
+    }
+}
+
+
+/* To be removed
+.dispatchlist-label-col {
+        width: 50px;
+        padding-left: 10px;
+        padding-right: 10px;
+}
+*/
+
+// 2.1 Dispatch List Label Region
+.loading-label {
+    width: 100%;
+    color: #0f789b;
+    text-align: center;
+}
+.dispatchlist-label-region{
+    z-index: 1;
+
+    .datagrid-options {
+        padding: 0 0 0 0.5px;
+        margin: 0px;
+    }
+
+    .dispatchlist-count {
+        background-color: #E3FAFF;
+        border: 1px solid #66C8DE;
+        border-radius: 3px;
+        margin: 4px 0px 2px 1px;
+        padding: 0 8px;
+
+        .dispatchlist-label {
+            margin-bottom:0px;
+            min-height:35px;
+            padding-top: 8px;
+            color: rgb(37, 150, 190);
+            
+        }       
+    }       
+}
+
+// 2.2 Dispatch Lot List
+.wms-div-dispatchlist {
+    .dispatchlist-icon-first{
+        padding: 8px 8px 0 8px;
+        .container-checkbox {
+            position: absolute;
+            .mx-checkbox > div[class*=col-] {
+                margin: 0px;
+                padding: 0px !important;
+            }
+            input {
+                background-color: white;
+                &:checked {
+                    background-color: #197fa2;
+                }
+            }
+        }
+    }
+
+    .icon-first{
+        height: 48px;
+    }
+
+    .dispatchlist-wipstateicon{
+        padding: 0px;
+        //max-width: 30px;
+    
+        .btn-wipstate{
+            
+            padding: 0px;
+        }
+        .btn-wipstate > img{
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+        }
+
+        .carrierTooltip {
+            margin-left: 4px;
+            display: inline-block;
+            .carriersInfo{
+                text-align: left;
+                .clabel {
+                    content: "Carriers: ";
+                    font: normal normal bold 12px/16px Segoe UI;
+                }
+            }
+            .batchNoInfo{
+                text-align: left;
+                span.mx-text:before{
+                    content: "Batch No: ";
+                    font: normal normal bold 12px/16px Segoe UI;
+                }
+            }
+            .widget-tooltip-content {
+                position: fixed !important;
+                max-width: 250px;
+
+            }
+            .mx-text {
+                max-width: 100px;
+            }
+            .imgDiv {
+                img {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+            
+            
+        }
+    }
+
+    .dispatchlist-body {
+        padding: 8px;
+        .qtyImg {
+            margin: 0 auto;
+            padding: 0 0 0 8px;
+        }
+    }
+
+    .dispatchlist-prioritycode-region{
+        align-self: center;
+        margin-left: 8px;
+        max-width: 140px;
+        padding: 2px 4px 0 0;
+
+        a:focus, a:hover {
+            text-decoration: none;
+        }
+
+        .dispatchlist-prioritycode{
+            padding: 2px 8px;
+            color: white;
+            text-align: center;
+            font: normal normal 600 12px/16px Segoe UI;
+            background: #005F87 0% 0% no-repeat padding-box;;
+            border: 1px solid #003951;
+            border-radius: 12px;
+            height: 24px;
+            align-self: center;
+            vertical-align: top; 
+        }
+    }
+
+    .mx-listview li,.mx-listview li:last-child {
+        border: none;
+        background-color: transparent;
+        margin-top : 1px;
+    }
+
+    .mx-listview{
+        .selected {
+            .dispatchListTiles {
+                background-color: $wms-hover-color !important;
+            }
+        }
+        
+    }
+    .dispatchListTiles  {
+        font-size: 14px;
+        background-color: #f0f0f0;
+
+        .mx-name-LotName {
+            margin-bottom: 0;
+        }
+        &:hover:not(:has(.parenthover:hover)) {
+            background-color: $wms-hover-color;
+        }
+
+         
+         .container-checkbox {
+             .form-group {
+                padding-top: 0px !important;
+             }
+             label {
+                padding-left: 0px !important;
+            }
+        }
+        .dispatchlist-lot-detail {
+            padding: 0px;
+            .lotinfo-icon {
+                width: 40px;
+                height: 40px;
+                float: right;
+                &:hover {
+                    border: $wms-hover-border;
+                    background-color: $wms-hover-color;
+                }
+                img {
+                    margin:  5px auto;
+
+                }
+        }
+        }
+        
+    }
+
+    .onhold {
+        border-left: 4px solid #bf1b1b !important;
+    }
+
+    li.mx-listview-empty{
+        margin-top: 50%;
+        display: flex;
+        justify-content: center;
+        border: none;
+
+        &::before{
+            content: url('img/EXSM_WIPMainSimple$Image_All$No_Data_Image.png');
+            transform: scale(0.5, 0.5);
+            opacity: 0.35;
+        }
+        &::after{
+            content: $wms-empty-message-custom;
+            position: absolute;
+            align-self: flex-end;
+            height: 35px;
+        }
+        label{
+             display: none;
+             opacity: 0.8;
+        }
+    }
+    
+
+}
+
+
+// 3. Working section
+.wms-working-ctr {
+    .mx-scrollcontainer-center >  {
+        .mx-scrollcontainer-wrapper {
+            overflow-y: hidden;
+        }
+    }
+
+    /*Dynamic value - Rewrite style value on own styling file*/   
+    // Remove border line for the collapse section
+    .mx-groupbox {
+        margin: 0;
+        border: none;
+        box-shadow: none;
+        &:hover {
+            box-shadow: none;
+        }
+        .mx-groupbox-header {
+            background-color: #f5f7fa;
+        }
+    }
+}
+
+// 3.1 Equipment List section
+.wms-div-equipmentList {
+    div.mx-name-Equipment {
+        overflow: auto;
+        white-space: nowrap;
+        cursor: pointer;
+        &.spacing-outer-right {
+            margin: 0 5px 0 0 !important;
+        }
+    }
+   
+     .mx-listview li {
+        background-color: transparent;
+        
+    }
+    .mx-name-GridEqpsection:hover {
+        background-color:$wms-hover-color;
+    }
+
+    .mx-name-GridEqpsection.selected {
+        background-color: $wms-hover-color;                
+    }
+
+    li.mx-listview-empty{
+        opacity: 0.8;
+        margin: auto;
+        display: flex;
+        justify-content: center;
+        &::before{
+            //content: url('img/EXSM_WIPMainSimple$Image_All$No_Data_Image.png');
+            //transform: scale(0.6, 0.7);
+        }
+        &::after{
+            content: $wms-empty-message-custom;
+            position: absolute;
+            align-self: flex-end;
+            height: 35px;
+        }
+        label{
+             display: none;
+        }
+    }
+   
+   
+    ul > li {
+        display: inline-block;
+    }
+
+    .equipmentListView{
+        overflow-x: auto;     
+        white-space: nowrap;
+        padding: 0 5px;
+
+        li {
+            border: none;
+        }
+        
+    }
+
+    .equipmentListTile{
+        background-color: transparent;
+        .mx-text{
+            white-space: nowrap;
+        }
+    }
+
+    .eqp-icon-col{
+        display: flex;
+        .info-icon{
+            padding-top: 1px;
+            padding-right: 1px;
+        }
+        .eqp-icon{
+            margin-left: auto;
+            margin-right: auto; 
+        }
+    }
+
+    .eqp-availabilityicon-col{
+       
+        padding-right: 5px;
+
+       .eqp-availabilityicon{
+           width: 15px;
+           padding:0px;
+        }
+        
+    }  
+}
+
+// 3.2 Collaspe Section
+.wms-middle-section {
+    .mx-scrollcontainer-wrapper {
+        padding-left: 5px;
+        min-height: 300px;
+    }
+    .mx-name-ProcessWP {
+        margin-bottom: 0px;
+        .mx-groupbox-body {
+            padding: 10px 0 0 0;
+        }
+    }
+    
+    // dropdown
+    //default
+    .css-yt9ioa-option {
+        background-color: transparent;
+        color: inherit;
+    }
+
+    //selected
+    .css-9gakcf-option {
+        // background-color: #2684FF;
+        // color: hsl(0, 0%, 100%);
+        background: rgba(205,230,235,255);
+        color: inherit;
+    }
+
+    //focus
+    .css-1n7v3ny-option {
+        background-color: #DEEBFF;
+        color: inherit;
+    }
+}
+
+// Begin Vertical Command Bar
+.mx-name-commandBarContainer {
+    position: relative;
+
+    background-color: #f0f0f0;
+    border-color: #dcdcdc;
+    box-shadow: -1px 0 2px #dcdcdc;
+    border-left-width: 1px;
+    height: calc(100% - 4px);
+    overflow: hidden;
+    margin-top: 4px;
+
+    .mx-name-cmdContainerTop {
+        position:relative;
+        height: calc(100% - 50px);
+        z-index:1;
+    }
+
+    .mx-name-cmdContainerExpand {
+        background-color: #f0f0f0;
+        border: solid rgba(0,0,0,.3) 2px;
+        position:absolute;
+        height: auto;
+        bottom: 50px;
+        z-index:2;
+        display: none;
+        max-height: calc(100vh / 1.5);
+        overflow: auto;
+
+        .show {
+            display: block;
+        }
+    }
+
+    .mx-name-cmdContainerEnd
+    {
+        position:relative;
+        bottom:0px;
+        height:50px;
+        width: 100%;
+        text-align: center;
+        z-index:3;
+        background-color: #f0f0f0;
+
+        &:hover {
+            background-color: $wms-hover-color;
+        }
+
+        .mx-name-cmdDownButton {
+            margin-left: 35%;
+            width: 25px;
+            height: 25px;
+
+            .show {
+                img {
+                    content: url('img/EXSM_WIPMainSimple$Image_All$cmdCollapseBelow16.svg');
+                }
+            }
+        }
+    }
+
+    .command-bar-action {
+        padding: 12px 5px;
+        transition: 0.2s;
+    }
+
+    .mx-text {
+        text-align: center;
+    }
+
+}
+// End Vertical Command Bar
+
+// 3.2.1 Process Section
+.wms-div-Process {
+    flex-wrap: nowrap;
+    background-color:white;
+    width: 100%;
+
+    .row > .col {
+        min-width: 220px;
+        flex-grow: initial;
+    }
+
+    input[type="text"]{
+        max-width: 220px;
+    }
+
+    .wms-div-midColumn{
+        display: inline-flex;
+        flex-grow: 1 !important;
+        .col-sm-offset-3 {
+            margin-left: 0px;
+            flex-basis: 100%;
+            max-width: 350px;
+
+            label {
+                text-align: left;
+            }
+        }
+    }
+}
+
+
+// 3.2.2 Activity Collapse Section
+$accordion-header-height:60px;
+$indicator-img-size:15px / 36px 25px;
+$status-img-size: 24px;
+$icon-size :30px / 30px 16px;
+.mx-name-GBActivities { 
+    flex-wrap: nowrap;
+    background-color:white;
+    width: 100%;  
+
+    h1 {
+        background: #FFFFFF 0% 0% no-repeat padding-box;
+    }
+
+    &.mx-groupbox {
+        border-radius: 0.1875rem;
+        border: $wms-hover-border;
+        margin-right: 8px;
+        
+        &.collapsed {
+            border: 2px solid #DCDCDC;
+        }
+    }
+
+    /* Banner Headder Section Image and StyleSection Start */
+    &.MoveIn
+        {
+            .mx-groupbox-header {
+            background:  $icon-size no-repeat url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorMoveIn16.svg');
+            //background-color: #f5f7fa;
+            } 
+        }
+    &.TrackIn
+        {
+            .mx-groupbox-header {
+            background:  $icon-size no-repeat url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorInputIntended16.svg');
+            //background-color: #f5f7fa;
+            } 
+        }
+    &.TrackOut
+        {
+            .mx-groupbox-header {
+            background:  $icon-size no-repeat url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorOutputIntended16.svg');
+            //background-color: #f5f7fa;
+            } 
+        }   
+    &.MoveOut
+        {
+            .mx-groupbox-header {
+            background:  $icon-size no-repeat url('img/EXSM_WIPMainSimple$Image_WIPTxn$indicatorMoveOut16.svg');
+            //background-color: #f5f7fa;
+            } 
+        }
+    /* Banner Headder Section Image and StyleSection End */
+       
+       
+    input[type="text"]{
+        //max-width: 220px;
+        height: auto !important;
+    } 
+
+    // 3.2.2.1 Activities List
+    .mx-name-ListViewActivitySection
+    {
+        .mx-name-ActivitiesSection
+        {
+            border: 0.5px solid rgba(0, 0, 0, 0.2);
+            border-radius: 0.1875rem; 
+            .imgnewpage
+            {
+                width: 22px;
+                height: 22px;
+            }
+            .mx-link img,
+            .mx-button img {
+                height: 22px;
+            }
+            .mx-link {
+                padding: 0px 0px;
+                display: inline-block;
+            }
+            .mx-name-actDownButton {
+
+                img {
+                        content: url('img/DISW_DesignSystem$SVG_Icons$siemens_triangle_right.svg');
+                    }
+
+                &.show {
+                    img {
+                        content: url('img/DISW_DesignSystem$SVG_Icons$siemens_triangle_down.svg');
+                    }
+                }
+            }
+            .widget-accordion-group-content {
+                padding: 10px 0 0 0;
+
+                    .wms-div-midColumn{
+                        display: inline-flex;
+                        flex-grow: 1 !important;
+                        .col-sm-offset-3 {
+                            margin-left: 0px;
+                            flex-basis: 100%;
+                            max-width: 350px;
+                            
+                            label {
+                                text-align: left;
+                            }
+                         }
+
+                        }
+            }   
+
+            .widget-accordion-expandIcon {
+                display: block;
+                margin: auto;
+            }
+
+            .widget-accordion-actTitle {
+                padding: 8px 0;
+            }
+            .ActivityTiles{
+                border-radius: 0.1875rem;
+                .title-lbl {
+                    font-style: normal;
+                    font-weight: 600;
+                } 
+                .status-lbl {
+                    font-style: normal;
+                    font-weight: 400;
+                }
+                              
+            }
+
+            .NoStatus {
+                .ActivityTiles{
+                    border-left: 4px solid #f0f0f0; 
+                              
+                }
+               .widget-accordion-group {
+                    min-height: 32px;
+                } 
+            }
+            .Optional
+            { 
+                .ActivityTiles{
+                    border-left: 4px solid #006487;
+                    background-color: #e9fbff;        
+                }
+               .widget-accordion-group {
+                    background: right 8px center no-repeat url('img/EXSM_WIPMainSimple$Image_All$indicatorOption16.svg') #e9fbff;
+                    background-size: $status-img-size;
+                } 
+                            
+            }
+            .Passed
+            {
+               
+               .ActivityTiles{
+                    border-left: 4px solid #288722;
+                    background-color: #f0fdf6;
+                }
+                .widget-accordion-group {
+                    background: right 8px center no-repeat url('img/EXSM_WIPMainSimple$Image_All$indicatorCheckmarkGreen16.svg') #f0fdf6;
+                    background-size: $status-img-size;
+                }  
+            }
+            .NotExecuted
+            {
+                .ActivityTiles{
+                    border-left: 4px solid #FFCD50;
+                    background-color: rgba(255, 247, 205, 0.45);                    
+                }
+               .widget-accordion-group {
+                    background: right 8px center no-repeat url('img/EXSM_WIPMainSimple$Image_All$indicatorWarning16.svg') rgba(255, 247, 205, 0.45);
+                    background-size: $status-img-size;
+                }             
+            }
+            .Incomplete
+            {
+                .ActivityTiles{
+                    border-left: 4px solid #FF0000;
+                    background-color: #ffeae9;                    
+                }
+                .widget-accordion-group {
+                    background: right 8px center  no-repeat url('img/EXSM_WIPMainSimple$Image_All$indicatorError16.svg') #ffeae9;
+                    background-size: $status-img-size;
+                }
+            }
+            .WaferSelected
+            {
+               
+               .ActivityTiles{
+                    border-left: 4px solid #288722;
+                    background-color: #f0fdf6;
+                }
+                .widget-accordion-group {
+                    background: right 8px center no-repeat url('img/EXSM_WIPMainSimple$Image_All$indicatorCheckmarkGreen16.svg') #f0fdf6;
+                    background-size: $status-img-size;
+                }  
+            }
+            .WafersNotSelected
+            {
+               .ActivityTiles{
+                    border-left: 4px solid #FFCD50;
+                    background-color: rgba(255, 247, 205, 0.45);                    
+                }
+               .widget-accordion-group {
+                    background: right 8px center no-repeat url('img/EXSM_WIPMainSimple$Image_All$indicatorWarning16.svg') rgba(255, 247, 205, 0.45);
+                    background-size: $status-img-size;
+                }  
+            }
+            
+        }
+        li{
+            margin : 5px 10px;
+            border: none;
+        }   
+    } // 3.2.2.1 Activity List End
+    
+    // Begin commandbar region
+    /* To be removed
+    .region-content-toolbar{
+        img {
+            min-width: 28px;
+            min-height: 28px;
+        }
+    }
+    */
+    // 3.2.2.2 Collapse Icon section
+    .mx-groupbox-header .mx-groupbox-collapse-icon
+    {
+        margin-right: 40px;
+    }
+    .mx-groupbox-body{
+        border:none;
+        padding: 0 0 0 0;
+    }
+} // 3.2.2 Activity Collapse Section (End)
+
+// 3.4 Information Bar
+.infoBar-general{
+    background: #E3FAFF 0% 0% no-repeat padding-box;
+    border: 1px solid #66C8DE;
+}
+.infoBar-warning{
+    background: #FFF7CD 0% 0% no-repeat padding-box;
+    border: 1px solid #FFC328;
+}
+.infoBar-general-title{
+    color: #005F87;
+}
+.infoBar-warning-title{
+    color: #B64C24;
+}
+.wms-infoBar {
+    width: 100%;
+    height: inherit;
+    min-height: 32px !important;
+    border-radius: 3px;
+    opacity: 1;
+
+    .wms-infoBar-right-section{
+        width:100%;
+        padding-right: 16px;
+
+        .wms-infoBar-btn {
+            min-width: 52px;
+            height: 24px;
+            padding: 0;
+            line-height: 25px;
+            margin-top: 4px;
+            margin-right: 24px;
+            font: normal normal 600 12px/16px Segoe UI;
+            color: #FFFFFF;
+            text-shadow: 0px 1px 3px #000000B3;
+            background: #DC6914 0% 0% no-repeat padding-box;
+            box-shadow: 0px 1px 2px #0000004D;
+            border: 1px solid #843F0C;
+            border-radius: 2px;
+            opacity: 1;
+        }
+
+        .wms-infoBar-close {
+            margin-top:12px;
+        }
+    }
+
+    .wms-infoBar-left-section {
+        display: flex;
+
+        .wms-infoBar-info-icon {
+            margin-top:8px;
+            margin-right:7px;
+        }
+        .wms-infoBar-title {
+            margin-top:3px;
+            text-align: left;
+            font: normal normal bold 12px/26px Segoe UI;
+            letter-spacing: 0px;
+        }
+        .wms-infoBar-message {
+            margin-top:3px;
+            text-align: left;
+            font: normal normal normal 12px/26px Segoe UI;
+            letter-spacing: 0px;
+            color: #464646;
+        }
+    }   
+}
+// 3.4 Information Bar Area
+
+// 4 Command Bar Content
+    // 4.1 Slide Out Design
+    &.modal-dialog-slideout{
+        padding-top: 80px !important;
+        height:100%;
+        width: auto !important;
+
+        .slideout-body {
+            height: 100%;
+            .slideout-column {
+                width: $wms-slideout-min-width;
+            }
+            .slideout-column2 {
+                width: calc($wms-slideout-min-width * 2);
+            }
+            .slideout-column3 {
+                width: calc($wms-slideout-min-width * 3);
+            }
+        }
+        
+    }
+
+    // 4.2 Alert Message Slide Out
+    .alert-message-slideout {
+        padding-top: 80px !important;
+        height:100%;
+        width:25%;
+    }
+
+    // 4.3 Alert Message Content
+    .wms-alert-msg-list {
+        .mx-name-listView1 ul li {
+            width: 100% !important;
+            border: 0px;
+        }
+
+        .wms-alert-msg-main {
+            padding: 10px;
+            width:100%;
+
+            //Alert Message box content 
+            .alert-message-box-content {
+                width: 100%;
+                height: inherit;
+                background: #FFF7CD 0% 0% no-repeat padding-box;
+                border: 1px solid #FFC328;
+                border-radius: 3px;
+                opacity: 1;
+
+                .wms-alert-msg-top {
+                    display: flex;
+                    .wms-alert-msg-info-icon {
+                        margin-top:8px;
+                        margin-right:7px;
+                    }
+                    .wms-alert-msg-title {
+                        margin-top:3px;
+                        text-align: left;
+                        font: normal normal bold 12px/26px Segoe UI;
+                        letter-spacing: 0px;
+                        color: #B64C24;
+                        padding-right: 3px;
+                    }
+                }
+
+                .wms-alert-msg-btm {
+                    .wms-alert-msg-message {
+                        margin-top:3px;
+                        text-align: left;
+                        font: normal normal normal 12px/26px Segoe UI;
+                        letter-spacing: 0px;
+                        color: #464646;
+                    }        
+                }
+            }
+        }
+    }
+
+    // 4.4 Lot Details Slide Out
+    .cmd-lotdetail-main {
+        .lot-detail-left{
+            padding-right: 8px;
+        }
+        .lot-detail-right{
+            padding-left: 8px;
+        }
+    }
+
+    // 4.5 Online Traveler Slide Out
+    .cmd-onlinetraveler-main {
+        min-width: calc($wms-slideout-min-width * 3);
+        height: 100%;
+        .back-btn {
+            display: flex;
+            height: 34px;
+            width: auto;
+            align-items: center;
+            margin: 8px 0;
+            padding: 4px 0;
+            label {
+                margin-left: 8px;
+                padding-top: 4px;
+            }
+        }
+        .toolbarGrid {
+            padding: 8px 0;
+            margin-top: 8px;
+            border-top: 0.5px solid rgba(0, 0, 0, 0.2);
+        }
+        .sequence-column {
+            padding: 0px;
+            img {
+                width: 16px;
+                height: 16px;
+            }
+        }
+        .content-table {
+            td {
+                padding: 2px 4px;
+                border: none;
+            }
+        }
+        .snip-banner {
+            margin-top: 8px;
+            margin-bottom: 8px;
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.2);
+        }
+    }
+
+    // 4.6 WIP Failures Slide Out
+    .cmd-wiplimits-main {
+        min-width: calc($wms-slideout-min-width * 3);
+        height: 100%;
+        .cat-row {
+            margin: 16px 0;
+            padding-bottom: 16px;
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.2);
+        }
+        .cat-container {
+            padding: 20px;
+            border: 0.5px solid rgba(0, 0, 0, 0.2);
+            max-height: 100px;
+            width: 20%;
+            flex: none;
+
+            &.selected {
+                background-color: #005f87;
+                .cat-img {
+                    .mx-text {
+                        color: white;
+                    }
+                }
+            }
+            .cat-count {
+                position: absolute;
+                right: 5px;
+                top: 5px;
+                border-radius: 15px;
+                background-color: #CDE6EB;
+                font-size: 12px;
+                font-weight: bold;
+                padding: 4px 8px;
+            }
+            .cat-img {
+                text-align: center;
+                img {
+                    width: 42px;
+                    height: 42px;
+                    display: block;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+            }
+        }
+        .refresh-btn {
+            width: 90px;
+        }
+        .failuretype-column {
+            padding: 0px;
+            img {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+
+    // 4.7 Equipment Info Slide Out
+    .cmd-eqpinfo-main {
+        .mx-groupbox {
+            border: none;
+            margin: 0 0 16px 0;
+            .mx-groupbox-header{
+                background-color: #f5f7fa;
+            }
+        }
+        .groupbox-main{
+            .mx-groupbox-body{
+                padding: 8px 0;
+            }
+        }
+        .eqpinfo-body {
+            max-width: 230px;
+        }
+    }
+
+    // 4.9 SPC Chart
+    .cmd-spcannotation-main {
+        .subgroup-view { width: calc($wms-slideout-min-width * 2);}
+        .dataview-view { width: calc($wms-slideout-min-width * 2.6);}
+    }
+
+    // 4.10 Command Bar Overview
+    .img-alignment {
+        padding-top: 4px;
+        padding-bottom: 4px;
+        padding-right: 16px;
+        padding-left: 16px;
+        display: flex;
+        justify-content: center;
+    }
+
+
+
+}
+
+
+

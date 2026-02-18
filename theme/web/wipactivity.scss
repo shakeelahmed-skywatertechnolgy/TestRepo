@@ -1,0 +1,517 @@
+.wipActivity-page, .wipSlideout {
+    .PrefixCustomDropdown__control .PrefixCustomDropdown__value-container {
+       //overflow: hidden;
+       // padding: 0;
+       // margin: 0 0 0 8px;
+    }
+    // .inputgroup-ctr {
+    //     display: flex;
+    //     a {
+    //         margin-left: 5px; 
+    //     }
+    // }
+    .mx-datepicker {
+        input[type=text] {
+            width: 150px;
+        }
+        button {
+            top: 8px;
+        }
+    }
+
+    css-2613qy-menu{
+        background-color: rgba(205,230,235,255);
+    }
+}
+.wipActivity-page {
+    .row > .col {
+        input:not([type=checkbox]), select {
+            //min-width: 220px;
+        }
+       //flex-grow: initial;       
+    }
+
+    //0. Start Binning Activity
+    .mx-name-BinningContainer{
+        .ctr-bindetails{
+            padding: 16px 16px;
+        }
+        .mx-name-QtySection{
+            .row > .col {
+            input:not([type=checkbox]), select {
+                min-width: 150px;
+            }
+            
+            }
+        }
+        
+    }
+    //0. End Binning Activity
+
+    //7. Material Setup Activity
+    &.mx-name-MaterialActivity {
+    .mx-name-MTRequiredGrid {
+        margin-bottom: 16px;
+        .mtr-header {
+            td {
+                padding: 8px 4px;
+                background-color: #e6e6e6;
+                border: 1px solid #dcdcdc;
+                vertical-align: middle;
+                .mx-text {
+                    margin: 0;
+                    //min-height: 100%;
+                    color: #0a1325;
+                    font-family: "Segoe UI", "selawik", "Open Sans", Arial, sans-serif;
+                    font-size: 16px;
+                }
+            }
+        }
+        .mtr-content-list {
+            li {
+                margin: 0px;
+                border-top: none;
+                border-bottom: 1px solid #dcdcdc;
+                border-left: 1px solid #dcdcdc;
+                border-right: 1px solid #dcdcdc;
+                .mtr-row {
+                    tr {
+                        border: none;
+                    }
+                    td:nth-child(1) {
+                        padding: 0px;
+                        img {
+                            max-width: 24px;
+                            max-height: 24px;
+                            margin: auto;
+                        }
+                        .show {
+                            img {
+                                content: url('img/EXSM_DesignSystem$Images$miscDownArrow16.svg');
+                            }
+                        }
+                    }
+                    td {
+                        height: 32px;
+                        padding-left: 16px;
+                        padding-right: 16px;
+                        padding-top: 4px;
+                        padding-bottom: 4px;
+                        vertical-align: middle;
+                        
+                        color: #0a1325;
+                        font-family: "Segoe UI", "selawik", "Open Sans", Arial, sans-serif;
+                        font-size: 16px;
+                        font-weight: normal;
+                        line-height: 1.5;
+                    }
+                }
+                .alternate-ctn {
+                    padding: 0px 16px 0px 50px;
+                }
+                &:nth-child(even) {
+                    background: #F0F0F0 0% 0% no-repeat padding-box;
+                    opacity: 1;
+                }
+                &:nth-child(odd) {
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    opacity: 1;
+                }
+                &:hover {
+                    background: #DAECF0 0% 0% no-repeat padding-box;
+                    opacity: 1;
+                } 
+            }
+            
+        }
+    }
+    .mx-name-MTRDetailGrid.ux-table {
+        .mx-button {
+            box-shadow: none;
+        }
+        .table-content {
+            overflow: hidden;
+            overflow-x: auto;
+        }
+        .th:nth-of-type(2),.th:nth-of-type(3){
+            min-width: 150px;
+        }
+        .th:nth-of-type(4){
+            min-width: 90px;
+        }
+        .th:nth-of-type(10){ // vendor
+            min-width: 180px;
+        }
+        .th:nth-of-type(12),.th:nth-of-type(13),.th:nth-of-type(14),.th:nth-of-type(15) { // date picker
+            min-width: 250px;
+        }
+        
+    }
+    }
+    //7. End Material Setup Activity
+
+    //10.start  ItemsReject Activity
+    &.mx-name-ItemRejectActivity{
+          .control-label{
+             font-weight: 600;
+         }
+         .col-lg.col-md.col.wms-div-midColumn {
+             display: inline-flex;
+            flex-grow: 0.3 !important;
+            padding-left: 16px;
+          
+
+         }
+        
+         .mx-textbox-totalqty{
+             max-width: 150px;
+         }
+        
+    }
+    //10.End Items Reject Activity
+
+    //11. For Lot Reject Activity
+    &.mx-name-LotRejectActivity {  
+        .mx-name-LRJDetailGrid.ux-table {
+            .mx-button {
+                box-shadow: none;
+            }
+        }
+    }
+
+    //16.Start ToolPlan Activity
+    .wms-div-toolplan-params{
+        padding: 0px;
+    }
+    //16.End ToolPlan Activity
+
+
+    //17. For WIP Data Activity
+    &.mx-name-WIPDataActivity {
+        .mx-name-SectionByLot, .mx-name-SectionByItemIds {
+            padding: 0px 16px 0px 16px;
+        }
+        .wipdataname-required-lbl{
+            color: #3296b9;
+            pointer-events: none;
+        }
+
+        .wipdatavalue-txt {
+            &.valueRequired {      
+                &> input[type="text"].form-control{
+                    &::placeholder {
+                        font: italic normal normal 12px/16px Segoe UI;
+                        letter-spacing: 0px;
+                        color: #666666;
+                        background: no-repeat left center / 10px 10px url('img/EXSM_DesignSystem$Images$asterisk_blue.svg');
+                    
+                    }
+                }
+            }
+            &.warning > input[type="text"].form-control{
+                background-color: #DC00001A;
+                border: 1px solid #DC0000;
+                &::placeholder {
+                    font: normal normal 600 12px/16px Segoe UI;
+                    color: #DC0000;
+                    background: no-repeat left center / 10px 10px url('img/EXSM_DesignSystem$Images$asterisk_red.svg'), no-repeat right center padding-box url('img/EXCR_Commons$Images$indicatorWarningTriangleRed16.svg');
+                }
+            }
+            &> input[type="text"].form-control{
+                &:hover {
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    border: 2px solid #828282;
+                }
+                &:focus {
+
+                    background: #FFFFFF 0% 0% no-repeat padding-box;
+                    border: 2px solid #3296B9;
+                    &::placeholder {
+                        background: none;
+                        color: transparent;
+                    }
+                }
+            }
+        }
+        .validvalue-btn > img{ // WIP Data accordion By Lot and By Item IDs grid
+            height: 30px !important;
+            padding-top: 5px;
+        }
+    }
+    //17.End For WIP Data Activity
+}
+// wipActivity-page
+
+
+// 0. Binning Activity (pop up)
+// 10. Items Reject Activity (Pop up)
+.RejectDefectGridPopup, .BinsGridPopup{
+    .form-horizontal .form-group > div[class*=col-] {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 0px;
+    }
+    .mx-checkbox label.control-label {
+        margin: 0;
+        font-weight: 600;
+    }
+}
+
+// 7. Material Setup Activity (pop up)
+.MTRDetailGridPopup {
+    .inputgroup-ctr {
+        display: flex;
+        img {
+            height: 24px;
+        }
+        a {
+            margin-left: 5px; 
+        }
+    }
+    .materialpart-txt {
+        border-color: #aaaaaa;
+        background-color: rgba(0, 0, 0, 0.1019607843);
+        cursor: not-allowed;
+        text-align: left;
+        font: normal normal normal 12px/16px Segoe UI;
+        color: #1E1E1E;
+        opacity: 1;
+        padding: 8px;
+        height: 32px;
+    }
+}
+
+//use for justify the content in material setup activity grid container items 
+//(from material details datagrid material part column)
+.justify-two-items {
+    display: inline-flex;
+    justify-content: space-between;
+    width: -webkit-fill-available;
+}
+
+//material setup popup dropdown container styling
+.msp-btn-filter
+{
+    //width: 100%;
+    // .glyphicon {
+    //     color: transparent;
+    //     background-repeat: no-repeat;
+    //     font-size: 20px;
+    //     margin-right: 0.2rem;
+    //     top: 3px;
+    // }
+
+    .dropdown-toggle {
+        border: none;
+        box-shadow: none;
+        padding: 7px 2px;
+        width: 100%;
+        font-size: 14px;
+        color: $font-color-default;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        background: transparent;
+        &:hover {
+            box-shadow: none;
+        }
+    }
+
+    .caret {
+        display: none;
+        border: none;
+    }
+
+    .dropdown-menu {
+        padding: 0px;
+        min-width: 120px;
+
+        /*.mx-layoutgrid-fluid {
+            background: #FFFFFF 0% 0% no-repeat padding-box;
+            box-shadow: 0px 3px 6px #0000004D;
+            border: 1px solid #DCDCDC;
+            border-radius: 3px;
+            opacity: 1; 
+        }*/
+        div {
+            padding: 0px;
+        }
+        .row {
+            margin: 0px;                        
+            button {
+                border: none !important; 
+                width: 100%;
+                color: $font-color-default;
+                text-align: left;
+                box-shadow: none;
+                padding: 8px 8px 8px 8px;
+                font: normal normal normal 12px/16px Segoe UI;
+            }
+            button:focus {
+                outline: none;                
+            }
+
+            button.selected {
+                background-color: #DAECF0;               
+            }
+            img {
+                margin: 0px 4px 4px 0;
+                filter: none;
+                width: 16px;
+                height: 16px;
+            }
+        }
+    }
+}
+
+//11. For Lot Reject Activity (Pop up)
+.LRJLotRejectPopup {
+    width: 650px;
+}
+
+//17. WIP Data Activity (Popup)
+.wms-div-validvalue-popup{ 
+        .table{
+            padding: 0 31px 0 31px;
+            margin: 0;
+            .mx-checkbox {
+                padding-top: 0;
+            }
+        }
+        
+        .pagination-bar{
+            margin: 0 16px 0 16px;
+        }
+        .mx-dataview-controls{
+            margin-bottom: 0px;
+        }
+    }
+//End WIP Data Popup
+
+// 20. Wafer Sampling
+//wafer sampling activity 
+.wafer-sampling-activity {
+    .detected {
+        color: #005F87;
+        background: #C8F5FF 0% 0% no-repeat padding-box;
+        border: 1px solid #005F87;
+    }
+    .not-detected {
+        //color: #FFCD50;
+        color: #005F87;
+        //background: rgba(255, 247, 205, 0.45) 0% 0% no-repeat padding-box;
+        background: #C8F5FF 0% 0% no-repeat padding-box;
+        border: 1px solid #005F87;
+        //filter: invert(0%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(106%);
+    }
+    .wafer-sampling-method {
+        width:fit-content;
+        padding: 3px 8px;
+        //color: #005F87;
+        text-align: center;
+        font: normal normal 600 12px/16px Segoe UI;
+        //background: #C8F5FF 0% 0% no-repeat padding-box;
+        box-shadow: 0px 1px 2px #0000004D;
+        //border: 1px solid #005F87;
+        border-radius: 12px;
+        height: 24px;
+        align-self: center;
+        vertical-align: top;
+    }
+    .select-wafer-container {
+        .mx-button img{
+            height: 16px !important;
+        }
+        .mx-button {
+            background: #FFFFFF 0% 0% no-repeat padding-box;
+        }
+    }
+    .mx-name-listView1 ul li {
+        margin-left: 0px !important;
+    }
+    .wafer-item-list {
+        width: max-content;
+        .wafer-item-tag {
+            display: flex;
+            width: max-content;
+            padding: 3px 8px;
+            //color: #005F87;
+            text-align: center;
+            font: normal normal 600 12px/16px Segoe UI;
+            background: #FFFFFF 0% 0% no-repeat padding-box;
+            box-shadow: 0px 1px 2px #0000004D;
+            //border: 1px solid #005F87;
+            border-radius: 12px;
+            height: 24px;
+            align-self: center;
+            vertical-align: top;
+
+            .wafer-item-name {
+                padding-right: 8px;
+            }
+            .wafer-item-close {
+                filter: invert(19%) sepia(97%) saturate(1697%) hue-rotate(176deg) brightness(99%) contrast(101%);
+            }
+        }
+    }
+    
+}
+// End Wafer Sampling
+
+
+/* Accordian Body Section Start*/
+.snip-header
+{
+    height: 35px;
+    background: #005f87;
+    border-top-left-radius: 0.1875rem;
+    border-top-right-radius: 0.1875rem;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    margin-bottom: 10px;
+    display: none;
+    .snip-headerText
+    {
+        color: #fff;
+        font-size: large;
+        font-weight: bold;
+        margin: 10px 0 0 16px;
+    }
+}
+.snip-footer
+{
+    padding: 0 8px;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+   .mx-button {
+    font-family: 'Segoe UI';
+    font-size: 12px;
+    height: 32px;
+    margin: 0 8px 8px 0;
+    font-weight: 500;
+    padding: 4px 8px;
+    min-width: 80px;
+    }
+
+}
+.snip-banner
+{
+    height: 35px;
+    
+    .snip-headerText
+    {
+        &.blueC {
+            color: #005F87;            
+        }
+        font-size: 18px;
+        width: auto;
+        padding: 5px;
+        font-weight: 600;
+        //text-transform: uppercase;
+        white-space: nowrap;
+    }
+}
+
+
+

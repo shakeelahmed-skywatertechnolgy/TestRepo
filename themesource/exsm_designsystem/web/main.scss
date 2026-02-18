@@ -1,0 +1,359 @@
+@import '../../../theme/web/custom-variables';
+
+
+// general
+.mx-icon-filled.mx-icon-substract::before {
+    content: "\25BC"; // for groupbox triangle arrow (bottom)
+    font-size: 12px;
+}
+.mx-icon-filled.mx-icon-add::before {
+    content: "\25B6"; // for groupbox triangle arrow (right)
+    font-size: 12px;
+}
+
+//UIUX feedback adjust text padding
+.padding-right-off {
+    padding-right: 0;
+}
+
+.padding-left-off{
+    padding-left:0;
+}
+
+//modal pop-up background (Microsoft Edge)
+.mx-underlay {
+    background-color: transparent;
+}
+//End of modal pop-up background
+
+//customize modal background for slide out panel
+.custom-underlay-modal {
+    background-color: transparent;
+    top: auto
+}
+//end of customize modal background for slide out panel
+
+
+.PrefixCustomDropdown__menu{
+      z-index: 999 !important; //resolve custome dropdown get overlay
+     
+     .PrefixCustomDropdown__name{
+         padding-right: 0;
+     }
+            .PrefixCustomDropdown__name.PrefixCustomDropdown--name2 {
+                font-size: 14px;
+                color: inherit;
+                line-height: 14px;
+                transform: translateY(1px);
+                }
+    
+}
+
+
+.disabled-select{ //disabled icon/button
+    pointer-events: none;
+    opacity: 50%;
+}
+
+.empty-row { // hide the column/row
+    display:none;
+}
+
+
+//Grid Styling
+/*
+.ux-table {
+    .th {
+        min-width: unset;
+        // Content of the column header 
+        .column-container {
+            white-space: nowrap;
+        }
+    }
+    .btn:hover {
+        background-color: transparent;
+    }
+
+    input[type=text] {
+        max-width: initial !important;
+        border-radius: 1px;
+        padding: 7px;
+    }
+
+    .mx-checkbox {
+        padding-top: 0px;
+    }
+
+        
+    .PrefixCustomDropdown__control {
+        height: 32px;
+        min-height: 32px;
+
+        .PrefixCustomDropdown__indicator-separator {
+          display: none;
+        }
+        .PrefixCustomDropdown__indicator {
+            padding: 0px;
+        }
+        .PrefixCustomDropdown__value-container {
+          padding: 0;
+          margin: 0; 
+
+          .PrefixCustomDropdown__single-value {
+            margin-top: 0;
+
+            .PrefixCustomDropdown__name {
+              text-align: left;
+              font: normal normal normal 12px/16px Segoe UI;
+              letter-spacing: 0px;
+              color: #1E1E1E;
+              opacity: 1;
+              padding: 8px;
+
+            }
+          }
+        }
+    } 
+}
+*/
+
+.datagrid-options {
+    display: flex;
+    border-bottom: 1px solid #DCDCDC;
+    margin: 4px 0px;
+    padding: 4px 0px;
+    .command-button { //grid toolbar
+        display: flex;
+        padding: 9px 4px;
+        align-items: center;
+
+
+        &.standalone {
+            border: 1px solid #828282;
+            border-radius: 2px;
+            height: 32px;
+            min-width: 0;
+            padding: 6px 12px;
+            text-align: left;
+            font: normal normal 600 10px/14px Segoe UI;
+            letter-spacing: 0px;
+            color: #464646;
+            background: #FFFFFF 0% 0% no-repeat padding-box;
+
+            &:hover {
+                background: #DAECF0 0% 0% no-repeat padding-box;            
+            }
+
+            &:focus-within {
+                background: #CDE6EB 0% 0% no-repeat padding-box;
+                border: 2px solid #0F789B;
+            }
+
+            &:active {
+                background: #CDE6EB 0% 0% no-repeat padding-box;
+                border: 1px solid #828282;
+            }
+
+
+
+            .disabled-select {
+                background: #00000012 0% 0% no-repeat padding-box;
+                border: 1px solid #6E6E6E91;
+                opacity: 1;
+            }
+        }
+
+        .mx-text {
+            max-width: 60px;
+        }
+
+        img {
+            height: 16px;
+            cursor: pointer;
+            margin-right: 4px;
+        }
+
+        &:hover {
+            background:  #DAECF0 0% 0% no-repeat padding-box;
+            opacity: 1;
+        }
+
+        &:active {
+            background: #CDE6EB 0% 0% no-repeat padding-box;
+        }
+
+        &.selected {
+            background: #CDE6EB 0% 0% no-repeat padding-box;
+            border: 2px solid #0F789B;
+            opacity: 1;
+        }
+    }
+}
+
+// Accordion icon button styling 
+.actIcon-btn {
+    border-radius: 5px;
+    border: 1px solid #205e86;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    margin-left: 8px;
+
+    &:hover {
+        background-color: #CDE6EB;
+    }
+
+    img {
+        margin: 8px;
+        max-width: 24px;
+        max-height: 24px;
+        filter: invert(29%) sepia(22%) saturate(1925%) hue-rotate(162deg) brightness(95%) contrast(84%);
+    }
+}
+
+
+//For text fonts
+/*
+.apply-font {
+  font-family: "Segoe UI" !important;
+  font-size: 12px;
+  font-weight: normal;
+  line-height: normal;
+}
+*/
+
+//For action column in grid
+.ux-table.action-grid {
+            .td{
+                &:nth-child(1){
+                    width: 130px;
+                }
+            }
+            .th{
+                &:nth-child(1){
+                    width: 130px;
+                }
+            }
+}
+
+//For dropdown control icons misaligned
+.exp-plan-override{
+    .PrefixCustomDropdown__control .PrefixCustomDropdown__value-container {
+       overflow: hidden;
+    }    
+}
+
+
+/*datagrid 2 header not overflow*/
+.ux-table.table-header-not-overflow {
+    .table .th .column-header span{
+        text-overflow: unset;
+        overflow: unset;
+    }
+    .mx-checkbox{
+        padding-top: 0px !important;
+    }
+}
+
+/*datagrid 2 header not overflow*/
+.table-header-remove {
+    .table .th {
+        display: none;
+    }
+}
+
+.dv-padding-remove {
+    .mx-dataview-content {
+        padding-top: 0 !important;
+    }
+}
+
+/*material setup datagrid 2 header option adjustment*/
+.dg-header-adjustment {
+    height:45px;
+
+    .mx-checkbox > div[class*=col-] {
+        flex-wrap: nowrap !important;
+        min-width: fit-content;
+    }
+
+    .cmd-checkbox {
+        align-self: center;
+        padding-left:4px;
+        padding-right:4px;
+        .mx-checkbox {
+            padding-bottom: 9px;
+            padding-top:9px !important;
+        }
+    }
+
+    .cmd-switch {
+        display: flex;
+        padding-top: 4px;
+        .apply-font {
+            padding-left: 15px;
+            padding-top: 5px;
+        }
+    }
+}
+
+.asterisk-required::before{
+    content: '*';
+    text-align: left;
+    font: normal normal bold 24px/32px Segoe UI;
+    letter-spacing: 0px;
+    color: #005F87;
+    opacity: 1;
+    //vertical-align: middle;
+    line-height: 19px;
+    margin-right: 4px;
+    position: relative;
+    top: 7.5px;
+}
+
+/* temporary styling for combobox, to be moved to Core */
+/*
+.ux-table .table .tr .td div:has(> div.x) { 
+    margin: 0px -8px !important;
+    padding: 0px;
+}
+.widget-combobox {
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    border: 1px solid #828282;
+    border-radius: 2px;
+    opacity: 1;
+    .widget-combobox-input-container {
+
+        display: flex;
+        padding: 2px 5px;
+    }
+}
+*/
+
+/* to disable datagrid2 content overflow to allow custom dropdown menu is not hidden */
+.widget-datagrid-content {
+    overflow-y: unset;
+}
+
+/* set auto width to input field in the datagrid2 */
+.ux-table .table .tr .td .td-custom-content {
+    flex-grow: 1;
+}
+
+.mx-textarea {
+    
+    &.form-group {
+        margin-left: unset;
+        margin-right: unset;
+    }
+    &.form-group.no-columns {
+        padding-left: unset;
+        padding-right: unset;
+    }
+}
+
+.command-bar-action:hover {
+  background-color: #daecf0;   /* light blue */
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
